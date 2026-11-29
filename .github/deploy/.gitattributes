@@ -1,0 +1,2 @@
+*.sh text eol=lf
+known_hosts text eol=lf

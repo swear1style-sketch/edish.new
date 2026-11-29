@@ -1,21 +1,32 @@
-name: Publish to WordPress.com
-# WordPress.com deploys the "wpcom" artifact into /wp-content.
-# Only wordpress/ is packaged, so the static Vercel site never reaches WordPress.
+name: Deploy to WordPress.com
+# Uploads only wordpress/themes/edish and wordpress/plugins/edish-forms over SSH.
 on:
   push:
     branches: [main]
+    paths: ['wordpress/**', '.github/workflows/wpcom.yml', '.github/deploy/**']
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: wordpress-production
+  cancel-in-progress: false
 jobs:
-  build:
+  deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: wordpress-production
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
       - name: Check PHP syntax
         run: find wordpress -name '*.php' -print0 | xargs -0 -n1 php -l
-      - uses: actions/upload-artifact@v4
-        with:
-          name: wpcom
-          path: wordpress
-          if-no-files-found: error
+      - name: Give this release its own version so browsers load new CSS and JS
+        run: |
+          sed -i -E "s/^(Version: [0-9.]+).*/\1.${GITHUB_RUN_NUMBER}/" wordpress/themes/edish/style.css
+      - name: Deploy
+        env:
+          SSH_USER: ${{ secrets.WPCOM_SSH_USER }}
+          SSH_KEY: ${{ secrets.WPCOM_SSH_KEY }}
+        run: bash .github/deploy/deploy.sh
