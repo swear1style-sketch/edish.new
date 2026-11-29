@@ -1,0 +1,21 @@
+name: Publish to WordPress.com
+# WordPress.com deploys the "wpcom" artifact into /wp-content.
+# Only wordpress/ is packaged, so the static Vercel site never reaches WordPress.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PHP syntax
+        run: find wordpress -name '*.php' -print0 | xargs -0 -n1 php -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wpcom
+          path: wordpress
+          if-no-files-found: error
