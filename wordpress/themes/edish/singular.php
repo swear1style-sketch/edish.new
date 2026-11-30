@@ -6,7 +6,7 @@ the_post();
 <main class="eb">
 	<article <?php post_class( 'eb-panel eb-post m-slide' ); ?>>
 		<?php if ( is_single() ) : ?>
-		<p class="m-text-4 eb-date"><a class="m-link" href="<?php echo esc_url( edish_blog_url() ); ?>">Blog</a> &middot; <?php echo esc_html( get_the_date() ); ?></p>
+		<p class="m-text-4 eb-date"><a class="m-link" href="<?php echo esc_url( edish_blog_url() ); ?>">Blogs</a> &middot; <?php echo esc_html( get_the_date() ); ?></p>
 		<?php endif; ?>
 		<h1 class="m-text-7" data-motion="streak"><?php the_title(); ?></h1>
 		<?php if ( has_post_thumbnail() && ! post_password_required() ) : ?>
