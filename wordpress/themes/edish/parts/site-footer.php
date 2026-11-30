@@ -13,7 +13,7 @@
           <li><a class="m-link" href="<?php echo esc_url( edish_anchor( 'culture' ) ); ?>">Our culture</a></li>
           <li><a class="m-link" href="<?php echo esc_url( edish_anchor( 'india' ) ); ?>">India</a></li>
           <li><a class="m-link" href="<?php echo esc_url( edish_anchor( 'approach' ) ); ?>">Our approach</a></li>
-          <li><a class="m-link" href="<?php echo esc_url( edish_blog_url() ); ?>">Blog</a></li>
+          <li><a class="m-link" href="<?php echo esc_url( edish_blog_url() ); ?>">Blogs</a></li>
         </ul>
       </nav>
       <ul data-items=":scope > li">
