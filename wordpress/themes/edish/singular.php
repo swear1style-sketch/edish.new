@@ -1,4 +1,5 @@
 <?php
+defined( 'ABSPATH' ) || exit;
 /* Blog posts and ordinary pages. */
 get_header();
 the_post();

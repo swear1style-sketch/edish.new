@@ -1,4 +1,5 @@
 <?php
+defined( 'ABSPATH' ) || exit;
 get_template_part( 'parts/site-footer' );
 if ( is_front_page() ) {
 	get_template_part( 'parts/scripts-front' );

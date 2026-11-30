@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <script data-module="motion-engine">
 (() => {
 const live = document.documentElement.hasAttribute('data-motion-live');

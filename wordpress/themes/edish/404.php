@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <?php get_header(); ?>
 <main class="eb"><div class="eb-panel m-slide">
 	<h1 class="m-text-3" data-motion="streak">Page not found</h1>

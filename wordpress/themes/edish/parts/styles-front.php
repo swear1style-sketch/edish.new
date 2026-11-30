@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <style>
 /* cyrillic-ext */
 @font-face {

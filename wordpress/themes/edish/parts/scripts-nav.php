@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <script data-module="section-script:navigation">
 (() => {
   const root = document.getElementById('navigation');

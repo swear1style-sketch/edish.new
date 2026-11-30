@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <main>
 <section id="hero" data-section="hero" aria-labelledby="hero-title">
   <div class="op-s1">

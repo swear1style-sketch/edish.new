@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <section id="feedback" class="l-sec" aria-labelledby="feedback-title">
 	<div class="fb-panel m-slide">
 		<div>
