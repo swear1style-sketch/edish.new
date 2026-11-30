@@ -4,8 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 if [ -z "${SSH_USER:-}" ] || [ -z "${SSH_KEY:-}" ]; then
-  echo "::warning::WPCOM_SSH_USER or WPCOM_SSH_KEY is not set. Nothing was deployed."
-  exit 0
+  echo "::error::WPCOM_SSH_USER or WPCOM_SSH_KEY is not set. Nothing was deployed."
+  exit 1
 fi
 
 keydir=$(mktemp -d)
