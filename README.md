@@ -1,4 +1,4 @@
-# Edish — Where Engineering Meets Inspiration
+ # Edish — Where Engineering Meets Inspiration
 
 > **Global Capability Partner**  
 > We partner with engineering leaders to build product, platform, and AI capability inside their organizations — not to staff a project and step away.
@@ -21,7 +21,7 @@ Edish's web platform built with custom CSS scroll-driven animations, responsive 
 1. **Staff Augmentation**: Immediate senior capacity embedded in your workflows
 2. **Dedicated Teams**: Standing engineering pods structured around your roadmap
 3. **Offshore Development Center (ODC)**: Dedicated facility and operational depth
-4. **Global Capability Center (GCC)**: Enterprise extension with full security & compliance governance
+4. **Global Capability Center (GCC)**: Enterprise extension with full security and compliance governance
 5. **Build-Operate-Transfer (BOT)**: Milestone-driven incubation with turnkey IP & asset transfer
 6. **Managed Engineering Teams**: Full end-to-end accountability for delivery and uptime
 
