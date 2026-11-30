@@ -335,10 +335,10 @@
     if (on) syncScroll();
     for (let i = 0; i < N; i++) lift[i] += ((hi === i ? .55 : 0) - lift[i]) * (RM ? 1 : .12);
     draw();
-    if (on && !RM) raf = requestAnimationFrame(tick);
+    if (on && !RM) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
   };
   rs();
-  let rsz = 0; new ResizeObserver(() => { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(() => { rs(); tick(); }); }).observe(cv);
+  let rsz = 0; new ResizeObserver(() => { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(() => { rs(); cancelAnimationFrame(raf); tick(); }); }).observe(cv);
   new IntersectionObserver(e => {
     on = e[0].isIntersecting;
     if (on) { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
