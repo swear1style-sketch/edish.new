@@ -46,4 +46,12 @@ for i in $items; do
   mv "$stage/$i" "$root/$i"
 done
 trap - ERR
+
+# The release is live from here on, so a cache problem warns instead of failing.
+# --yes is required: without it the purge stops at a prompt and still exits 0.
+if command -v wp > /dev/null; then
+  cd "${root%/wp-content}"
+  wp cache flush < /dev/null || echo "::warning::object cache was not cleared"
+  wp edge-cache purge --domain --yes < /dev/null || echo "::warning::edge cache was not cleared"
+fi
 echo "deployed: $(grep -m1 '^Version:' "$root/themes/edish/style.css")"
