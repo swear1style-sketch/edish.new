@@ -603,7 +603,8 @@ watch.observe(element);
 });
 scan();
 addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
+let due = false;
+document.addEventListener('animationstart', () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; scan(); }); } }, true);
 })();
 (() => {
 const kit = window.motionKit;
