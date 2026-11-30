@@ -99,5 +99,12 @@ add_action( 'wp_head', function () {
 	}
 }, 5 );
 
+add_action( 'send_headers', function () {
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
+	header( "Content-Security-Policy: frame-ancestors 'self' https://wordpress.com https://*.wordpress.com" );
+} );
+
 add_filter( 'excerpt_length', fn() => 28 );
 add_filter( 'excerpt_more', fn() => '…' );
