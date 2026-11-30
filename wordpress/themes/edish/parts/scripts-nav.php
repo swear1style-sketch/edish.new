@@ -14,12 +14,12 @@
   }, { passive: true });
   bar.addEventListener('focusin', () => { hidden = false; bar.removeAttribute('data-hidden'); });
   const open = state => {
-    menu.hidden = !state; toggle.setAttribute('aria-expanded', String(state));
+    menu.hidden = !state; document.documentElement.style.overflow = state ? 'hidden' : ''; toggle.setAttribute('aria-expanded', String(state));
     if (state) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); toggle.focus(); }
   };
   toggle.addEventListener('click', () => open(true));
   close.addEventListener('click', () => open(false));
-  menu.addEventListener('click', event => { if (event.target.closest('a')) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
+  menu.addEventListener('click', event => { if (event.target.closest('a')) { menu.hidden = true; document.documentElement.style.overflow = ''; toggle.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
   addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) open(false); });
 })();
 </script>
