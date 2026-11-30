@@ -80,6 +80,13 @@ add_filter( 'pre_get_document_title', function ( $title ) {
 	return is_front_page() ? 'Edish | We build global capabilities in India' : $title;
 } );
 
+add_filter( 'document_title_parts', function ( $parts ) {
+	if ( is_home() && ! is_front_page() ) {
+		$parts['title'] = 'Blogs';
+	}
+	return $parts;
+} );
+
 add_action( 'wp_head', function () {
 	$text = '';
 	if ( is_front_page() ) {
