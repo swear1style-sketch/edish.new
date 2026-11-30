@@ -1,7 +1,7 @@
 <?php
 /* Blog list, archives and search results. */
 get_header();
-$title = is_search() ? 'Search: ' . get_search_query( false ) : ( is_archive() ? wp_strip_all_tags( get_the_archive_title() ) : 'Blog' );
+$title = is_search() ? 'Search: ' . get_search_query( false ) : ( is_archive() ? wp_strip_all_tags( get_the_archive_title() ) : 'Blogs' );
 ?>
 <main class="eb">
 	<div class="eb-panel m-slide">
