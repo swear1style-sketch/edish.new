@@ -30,3 +30,5 @@ jobs:
           SSH_USER: ${{ secrets.WPCOM_SSH_USER }}
           SSH_KEY: ${{ secrets.WPCOM_SSH_KEY }}
         run: bash .github/deploy/deploy.sh
+      - name: Check the live site
+        run: bash .github/deploy/verify.sh
