@@ -6,3 +6,15 @@ __MACOSX
 node_modules/
 heritage-version/
 .claude/
+
+# Secrets and personal data
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+edish_deploy*
+*.sql
+*.csv
+dns-backup*
