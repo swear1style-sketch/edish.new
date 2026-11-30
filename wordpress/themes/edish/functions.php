@@ -106,5 +106,20 @@ add_action( 'send_headers', function () {
 	header( "Content-Security-Policy: frame-ancestors 'self' https://wordpress.com https://*.wordpress.com" );
 } );
 
+add_filter( 'rest_endpoints', function ( $endpoints ) {
+	if ( ! is_user_logged_in() ) {
+		foreach ( array_keys( $endpoints ) as $route ) {
+			if ( str_starts_with( $route, '/wp/v2/users' ) ) {
+				unset( $endpoints[ $route ] );
+			}
+		}
+	}
+	return $endpoints;
+} );
+
+add_filter( 'wp_sitemaps_add_provider', function ( $provider, $name ) {
+	return 'users' === $name ? false : $provider;
+}, 10, 2 );
+
 add_filter( 'excerpt_length', fn() => 28 );
 add_filter( 'excerpt_more', fn() => '…' );
